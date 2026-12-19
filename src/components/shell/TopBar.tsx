@@ -84,7 +84,7 @@ export default function TopBar() {
           >
             <Bell size={16} strokeWidth={1.8} />
             {NOTICES.length > 0 && (
-              <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-sky-400" />
+              <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-accent" />
             )}
           </button>
           {menu === "bell" && (
@@ -93,7 +93,7 @@ export default function TopBar() {
                 <div key={n.id} className="px-3 py-2.5">
                   <p className="text-sm text-frost">{n.title}</p>
                   <p className="mt-0.5 text-xs text-titanium">{n.body}</p>
-                  <p className="mt-1 text-[10px] uppercase tracking-widest text-titanium/70">
+                  <p className="mt-1 text-[10px] uppercase tracking-widest text-titanium/85">
                     {n.at}
                   </p>
                 </div>
@@ -136,7 +136,7 @@ export default function TopBar() {
                     type="checkbox"
                     checked={!store.hiddenWidgets.includes(w.id)}
                     onChange={() => api.toggleWidget(w.id)}
-                    className="accent-sky-400"
+                    className="accent-accent"
                   />
                 </label>
               ))}

@@ -106,7 +106,7 @@ export default function RightPanel() {
               })
             : ""}
         </p>
-        <p className="mt-0.5 text-[10px] uppercase tracking-[0.3em] text-titanium/70">{tz}</p>
+        <p className="mt-0.5 text-[10px] uppercase tracking-[0.3em] text-titanium/85">{tz}</p>
       </section>
 
       {/* weather */}
@@ -129,7 +129,7 @@ export default function RightPanel() {
         </h3>
         <div className="grid grid-cols-7 gap-1 text-center text-[10px]">
           {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-            <span key={i} className="py-0.5 text-titanium/60">
+            <span key={i} className="py-0.5 text-titanium/75">
               {d}
             </span>
           ))}
@@ -138,9 +138,9 @@ export default function RightPanel() {
               key={i}
               className={`grid h-6 place-items-center rounded-md tabular-nums ${
                 c === cal.today
-                  ? "bg-sky-400/25 font-semibold text-frost"
+                  ? "bg-accent/20 font-semibold text-frost"
                   : c
-                    ? "text-silver/80"
+                    ? "text-silver"
                     : ""
               }`}
             >
@@ -166,7 +166,7 @@ export default function RightPanel() {
             value={todoText}
             onChange={(e) => setTodoText(e.target.value)}
             placeholder="Add a task…"
-            className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-frost outline-none placeholder:text-titanium/60 focus:border-white/25"
+            className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-frost outline-none placeholder:text-titanium/75 focus:border-white/25"
           />
           <button
             type="submit"
@@ -183,7 +183,7 @@ export default function RightPanel() {
                 onClick={() => api.toggleTodo(t.id)}
                 aria-label="Toggle"
                 className={`grid h-4 w-4 shrink-0 place-items-center rounded border transition-colors duration-200 ${
-                  t.done ? "border-sky-400 bg-sky-400/30" : "border-white/25"
+                  t.done ? "border-accent bg-accent/25" : "border-white/25"
                 }`}
               />
               <span
@@ -203,7 +203,7 @@ export default function RightPanel() {
             </li>
           ))}
           {store.todos.length === 0 && (
-            <li className="text-xs text-titanium/70">Nothing queued. Clean slate.</li>
+            <li className="text-xs text-titanium/85">Nothing queued. Clean slate.</li>
           )}
         </ul>
       </section>
@@ -219,12 +219,12 @@ export default function RightPanel() {
                 className="flex w-full items-center justify-between gap-2 text-left"
               >
                 <span className="truncate text-xs text-silver hover:text-frost">{r.name}</span>
-                <span className="shrink-0 text-[10px] text-titanium/70">{ago(r.at)}</span>
+                <span className="shrink-0 text-[10px] text-titanium/85">{ago(r.at)}</span>
               </button>
             </li>
           ))}
           {store.recent.length === 0 && (
-            <li className="text-xs text-titanium/70">Opens will appear here.</li>
+            <li className="text-xs text-titanium/85">Opens will appear here.</li>
           )}
         </ul>
       </section>

@@ -26,7 +26,7 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-frost outline-none transition-colors duration-300 placeholder:text-titanium/60 focus:border-white/25"
+        className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-frost outline-none transition-colors duration-300 placeholder:text-titanium/75 focus:border-white/25"
       />
     </label>
   );

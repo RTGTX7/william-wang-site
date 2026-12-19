@@ -35,7 +35,7 @@ const EMPTY: Store = {
   favs: [],
   recent: [],
   todos: [],
-  theme: "dark",
+  theme: "light",
   hiddenWidgets: [],
   palette: false,
   editing: null,

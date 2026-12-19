@@ -20,26 +20,81 @@
   --g-inset-lo: rgba(255, 255, 255, 0.04);
   --g-shadow: rgba(0, 0, 0, 0.65);
 
+  --accent: #007aff;
+
+  --scroll-thumb: rgba(255, 255, 255, 0.14);
+  --scroll-thumb-hover: rgba(255, 255, 255, 0.24);
+  --scroll-track: #05060a;
+
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.light {
-  --bg-deep: #eef1f6;
-  --bg-space: #e6eaf2;
-  --titanium: #5b6474;
-  --silver: #39404f;
-  --frost: #171a21;
+  --bg-deep: #f5f5f7;
+  --bg-space: #ebebf0;
+  --titanium: #474e5d;
+  --silver: #2b313d;
+  --frost: #14171d;
 
-  --glass-border: rgba(23, 26, 33, 0.14);
-  --glass-border-soft: rgba(23, 26, 33, 0.08);
+  --glass-border: rgba(23, 26, 33, 0.18);
+  --glass-border-soft: rgba(23, 26, 33, 0.11);
 
-  --g-hi: rgba(255, 255, 255, 0.72);
-  --g-mid: rgba(255, 255, 255, 0.4);
-  --g-lo: rgba(255, 255, 255, 0.55);
-  --g-spec: rgba(255, 255, 255, 0.85);
-  --g-inset-hi: rgba(255, 255, 255, 0.9);
-  --g-inset-lo: rgba(23, 26, 33, 0.05);
-  --g-shadow: rgba(30, 40, 60, 0.18);
+  --g-hi: rgba(255, 255, 255, 0.8);
+  --g-mid: rgba(255, 255, 255, 0.52);
+  --g-lo: rgba(255, 255, 255, 0.66);
+  --g-spec: rgba(255, 255, 255, 0.9);
+  --g-inset-hi: rgba(255, 255, 255, 0.95);
+  --g-inset-lo: rgba(23, 26, 33, 0.04);
+  --g-shadow: rgba(30, 40, 60, 0.13);
+
+  --scroll-thumb: rgba(23, 26, 33, 0.2);
+  --scroll-thumb-hover: rgba(23, 26, 33, 0.32);
+  --scroll-track: #eef1f6;
+}
+
+/* Light mode: white-alpha borders/fills invert to dark-alpha so edges stay visible. */
+html.light .border-white\/4,
+html.light .border-white\/5,
+html.light .border-white\/6 {
+  border-color: rgba(23, 26, 33, 0.09);
+}
+html.light .border-white\/8 {
+  border-color: rgba(23, 26, 33, 0.14);
+}
+html.light .border-white\/10 {
+  border-color: rgba(23, 26, 33, 0.17);
+}
+html.light .border-white\/12,
+html.light .border-white\/20 {
+  border-color: rgba(23, 26, 33, 0.22);
+}
+html.light .border-white\/25 {
+  border-color: rgba(23, 26, 33, 0.34);
+}
+html.light .bg-white\/4,
+html.light .bg-white\/5 {
+  background-color: rgba(23, 26, 33, 0.055);
+}
+html.light .bg-white\/6,
+html.light .bg-white\/10 {
+  background-color: rgba(23, 26, 33, 0.085);
+}
+html.light .hover\:bg-white\/10:hover,
+html.light .hover\:bg-white\/6:hover {
+  background-color: rgba(23, 26, 33, 0.12);
+}
+html.light .hover\:border-white\/20:hover,
+html.light .hover\:border-white\/25:hover {
+  border-color: rgba(23, 26, 33, 0.36);
+}
+html.light .text-emerald-300 {
+  color: #06764f;
+}
+html.light .bg-emerald-400\/10 {
+  background-color: rgba(6, 118, 79, 0.1);
+}
+html.light .border-emerald-400\/25 {
+  border-color: rgba(6, 118, 79, 0.3);
 }
 
 @theme inline {
@@ -48,28 +103,33 @@ html.light {
   --color-titanium: var(--titanium);
   --color-silver: var(--silver);
   --color-frost: var(--frost);
+  --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+::selection {
+  background: rgba(0, 122, 255, 0.22);
+}
+
 html {
   scroll-behavior: smooth;
-  scrollbar-color: rgba(255, 255, 255, 0.16) #05060a;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #05060a;
+  background: var(--scroll-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--scroll-thumb);
   border-radius: 999px;
-  border: 3px solid #05060a;
+  border: 3px solid var(--scroll-track);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: var(--scroll-thumb-hover);
 }
 
 body {
@@ -105,6 +165,7 @@ body {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
+  z-index: -1; /* glass .glass has backdrop-filter → stacking context; keeps sheen under text */
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 0%),
     var(--g-spec),
@@ -116,6 +177,31 @@ body {
 
 .glass-edge {
   border-color: var(--glass-border);
+}
+
+/* ── Titanium motion: hover tilt + scroll reveal ──────────── */
+.tilt {
+  transition:
+    transform 0.55s var(--ease-out-expo),
+    box-shadow 0.55s var(--ease-out-expo);
+  will-change: transform;
+}
+.tilt:hover {
+  transform: perspective(1100px) translateY(-3px) rotateX(1.1deg) rotateY(-1.4deg) scale(1.012);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.reveal.in.tilt:hover {
+  transform: perspective(1100px) translateY(-3px) rotateX(1.1deg) rotateY(-1.4deg) scale(1.012);
 }
 
 /* ── Aurora blobs ─────────────────────────────────────────── */

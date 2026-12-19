@@ -66,7 +66,7 @@ export default function LeftNav() {
             <section key={cat}>
               <div className="mb-2 flex items-center justify-between px-1">
                 <h3 className="text-[10px] uppercase tracking-[0.3em] text-titanium">
-                  {cat} <span className="text-titanium/60">· {items.length}</span>
+                  {cat} <span className="text-titanium/75">· {items.length}</span>
                 </h3>
                 <button
                   aria-label={`Add to ${cat}`}
@@ -88,7 +88,7 @@ export default function LeftNav() {
                   >
                     <GripVertical
                       size={12}
-                      className="shrink-0 cursor-grab text-titanium/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                      className="shrink-0 cursor-grab text-titanium/65 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                     />
                     <button
                       onClick={() => open(l)}
@@ -99,7 +99,7 @@ export default function LeftNav() {
                         <span className="block truncate text-sm text-silver group-hover:text-frost">
                           {l.name}
                         </span>
-                        <span className="block truncate text-[11px] text-titanium/80">
+                        <span className="block truncate text-[11px] text-titanium/90">
                           {l.desc}
                         </span>
                       </span>

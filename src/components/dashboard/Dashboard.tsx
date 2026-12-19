@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Bot, Check, Circle, FolderGit2, Gauge, History, Sparkles, Star, Zap } from "lucide-react";
 import FavTile from "@/components/icons/FavTile";
 import { GithubIcon } from "@/components/icons/GithubIcon";
@@ -34,9 +34,26 @@ function Widget({
   children: React.ReactNode;
 }) {
   const { store } = useStore();
+  const ref = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.1 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   if (store.hiddenWidgets.includes(id)) return null;
   return (
-    <section className={`glass glass-edge min-w-0 p-5 ${span}`}>
+    <section ref={ref} className={`glass glass-edge tilt reveal min-w-0 p-5 ${span}`}>
       <h3 className="mb-4 flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-titanium">
         <Icon size={12} strokeWidth={1.8} /> {title}
       </h3>
@@ -78,7 +95,7 @@ export default function Dashboard() {
             href="https://llm.bbmi.me"
             target="_blank"
             rel="noreferrer"
-            className="glass glass-edge rounded-full px-4 py-2 text-sm text-frost transition-transform duration-300 hover:scale-[1.03]"
+            className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white shadow-[0_10px_24px_-10px_rgba(0,122,255,0.55)] transition-transform duration-300 hover:scale-[1.03]"
           >
             Open Radiance API
           </a>
@@ -157,7 +174,7 @@ export default function Dashboard() {
               {m.done ? (
                 <Check size={15} className="shrink-0 text-emerald-400" strokeWidth={2.2} />
               ) : (
-                <Circle size={15} className="shrink-0 text-titanium/50" strokeWidth={1.8} />
+                <Circle size={15} className="shrink-0 text-titanium/75" strokeWidth={1.8} />
               )}
               <span
                 className={`min-w-0 flex-1 truncate text-sm ${
@@ -166,7 +183,7 @@ export default function Dashboard() {
               >
                 {m.label}
               </span>
-              <span className="shrink-0 text-[10px] uppercase tracking-widest text-titanium/70">
+              <span className="shrink-0 text-[10px] uppercase tracking-widest text-titanium/85">
                 {m.when}
               </span>
             </li>
@@ -188,7 +205,7 @@ export default function Dashboard() {
                 }`}
               />
               <span className="min-w-0 flex-1 truncate text-sm text-silver">{s.name}</span>
-              <span className="shrink-0 truncate text-[11px] text-titanium/80">{s.note}</span>
+              <span className="shrink-0 truncate text-[11px] text-titanium/90">{s.note}</span>
             </li>
           ))}
         </ul>
@@ -241,7 +258,7 @@ export default function Dashboard() {
                 className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1 text-left hover:bg-white/6"
               >
                 <span className="truncate text-sm text-silver hover:text-frost">{r.name}</span>
-                <span className="shrink-0 text-[10px] text-titanium/70">
+                <span className="shrink-0 text-[10px] text-titanium/85">
                   {new Date(r.at).toLocaleString("en-GB", {
                     day: "numeric",
                     month: "short",
@@ -253,7 +270,7 @@ export default function Dashboard() {
             </li>
           ))}
           {store.recent.length === 0 && (
-            <li className="px-2 py-1 text-sm text-titanium/70">
+            <li className="px-2 py-1 text-sm text-titanium/85">
               Nothing yet — open anything from the left panel or quick access.
             </li>
           )}
@@ -276,7 +293,7 @@ export default function Dashboard() {
             </button>
           ))}
           {favLinks.length === 0 && (
-            <p className="px-1 py-1 text-sm text-titanium/70">
+            <p className="px-1 py-1 text-sm text-titanium/85">
               Star links in the left panel to pin them here.
             </p>
           )}

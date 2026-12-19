@@ -17,8 +17,11 @@ export default function CommandPalette() {
 
   useEffect(() => {
     if (open) {
-      setQ("");
-      setSel(0);
+      const apply = () => {
+        setQ("");
+        setSel(0);
+      };
+      apply();
       setTimeout(() => input.current?.focus(), 30);
     }
   }, [open]);

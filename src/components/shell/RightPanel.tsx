@@ -39,27 +39,31 @@ export default function RightPanel() {
   const [todoText, setTodoText] = useState("");
 
   useEffect(() => {
-    setNow(new Date());
-    const t = setInterval(() => setNow(new Date()), 1000);
+    const tick = () => setNow(new Date());
+    tick();
+    const t = setInterval(tick, 1000);
     return () => clearInterval(t);
   }, []);
 
   useEffect(() => {
-    const cached = sessionStorage.getItem("ww-weather");
-    if (cached) {
-      setWx(JSON.parse(cached));
-      return;
-    }
-    fetch(
-      "https://api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.69&current_weather=true"
-    )
-      .then((r) => r.json())
-      .then((d) => {
-        const v = { temp: d.current_weather.temperature, code: d.current_weather.weathercode };
-        sessionStorage.setItem("ww-weather", JSON.stringify(v));
-        setWx(v);
-      })
-      .catch(() => {});
+    const apply = () => {
+      const cached = sessionStorage.getItem("ww-weather");
+      if (cached) {
+        setWx(JSON.parse(cached));
+        return;
+      }
+      fetch(
+        "https://api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.69&current_weather=true"
+      )
+        .then((r) => r.json())
+        .then((d) => {
+          const v = { temp: d.current_weather.temperature, code: d.current_weather.weathercode };
+          sessionStorage.setItem("ww-weather", JSON.stringify(v));
+          setWx(v);
+        })
+        .catch(() => {});
+    };
+    apply();
   }, []);
 
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;

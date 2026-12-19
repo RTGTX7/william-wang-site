@@ -6,6 +6,32 @@ import { X } from "lucide-react";
 import { CATEGORIES } from "@/data/links";
 import { useStore } from "@/lib/store";
 
+function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-[10px] uppercase tracking-[0.3em] text-titanium">
+        {label}
+      </span>
+      <input
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-frost outline-none transition-colors duration-300 placeholder:text-titanium/60 focus:border-white/25"
+      />
+    </label>
+  );
+}
+
 /** Glass modal: add / edit a link (name, desc, url, category, tags, icon). */
 export default function LinkEditor() {
   const { store, links, api } = useStore();
@@ -21,12 +47,15 @@ export default function LinkEditor() {
 
   useEffect(() => {
     if (!editing) return;
-    setName(existing?.name ?? "");
-    setDesc(existing?.desc ?? "");
-    setUrl(existing?.url ?? "");
-    setCat(existing?.cat ?? editing.cat ?? CATEGORIES[0]);
-    setTags((existing?.tags ?? []).join(", "));
-    setIcon(existing?.icon ?? "");
+    const apply = () => {
+      setName(existing?.name ?? "");
+      setDesc(existing?.desc ?? "");
+      setUrl(existing?.url ?? "");
+      setCat(existing?.cat ?? editing.cat ?? CATEGORIES[0]);
+      setTags((existing?.tags ?? []).join(", "));
+      setIcon(existing?.icon ?? "");
+    };
+    apply();
   }, [editing, existing]);
 
   if (!editing) return null;
@@ -58,30 +87,6 @@ export default function LinkEditor() {
     );
     api.openEditor(null);
   };
-
-  const Field = ({
-    label,
-    value,
-    onChange,
-    placeholder,
-  }: {
-    label: string;
-    value: string;
-    onChange: (v: string) => void;
-    placeholder?: string;
-  }) => (
-    <label className="block">
-      <span className="mb-1 block text-[10px] uppercase tracking-[0.3em] text-titanium">
-        {label}
-      </span>
-      <input
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-frost outline-none transition-colors duration-300 placeholder:text-titanium/60 focus:border-white/25"
-      />
-    </label>
-  );
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center px-4">

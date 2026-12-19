@@ -11,8 +11,11 @@ import { useStore } from "@/lib/store";
 function useGreeting() {
   const [g, setG] = useState("Welcome");
   useEffect(() => {
-    const h = new Date().getHours();
-    setG(h < 5 ? "Late shift" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening");
+    const apply = () => {
+      const h = new Date().getHours();
+      setG(h < 5 ? "Late shift" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening");
+    };
+    apply();
   }, []);
   return g;
 }

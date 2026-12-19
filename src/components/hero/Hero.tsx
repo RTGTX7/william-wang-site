@@ -81,10 +81,10 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 2 }}
-        className="absolute bottom-10 flex flex-col items-center gap-2 text-titanium"
+        className="absolute bottom-10 flex flex-col items-center gap-2 text-silver/70"
       >
         <span className="text-[10px] uppercase tracking-[0.34em]">Scroll</span>
-        <span className="relative h-8 w-px bg-white/12">
+        <span className="relative h-8 w-px bg-white/25">
           <span className="scroll-cue-dot absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-silver" />
         </span>
       </motion.div>
